@@ -1,4 +1,20 @@
-[English](README.md) | [简体中文](README_Simplified_Chinese.md) | [繁體中文](README_Classical_Chinese.md)
+<p align="center">
+  <img width="100%" src="https://repository-images.githubusercontent.com/1356638613/965d262c-2670-484a-9122-561e6a9ce3a6" alt="Minimal Drawing Board · Anan Island pixel art">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Built%20with-Canvas%202D-32699a?style=flat-square&amp;labelColor=1e3553" alt="Built with · Canvas 2D">
+  <img src="https://img.shields.io/badge/Layers-Editable-137768?style=flat-square&amp;labelColor=1e3553" alt="Layers · Editable">
+</p>
+
+<p align="center">
+  <strong><a href="#user-content-guide">Guide</a> · <a href="index.html">Source</a> · <a href="LICENSE">License</a> · <a href="https://github.com/Anan-up#user-content-01-studio">Anan Island</a></strong><br>
+  <sub>English · <a href="README_Simplified_Chinese.md">Simplified Chinese</a> · <a href="README_Classical_Chinese.md">Traditional Chinese</a></sub>
+</p>
+
+> **Design note** · Brush strokes live on a pixel layer while captions stay editable. Double-click a caption to fix a typo without disturbing the drawing underneath.
+
+<a name="guide"></a>
 
 # Minimal Drawing Board
 
