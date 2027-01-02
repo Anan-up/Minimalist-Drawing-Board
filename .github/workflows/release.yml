@@ -1,0 +1,37 @@
+name: Package and publish v0.2
+
+on:
+  push:
+    branches: [main]
+    paths: [releases/v0.2.md]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'Anan-up/Minimalist-Drawing-Board' && github.event.head_commit.message == 'Release v0.2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the offline archive
+        run: |
+          git archive --format=zip --prefix=Minimalist-Drawing-Board-v0.2/ \
+            --output=Minimalist-Drawing-Board-v0.2.zip "$GITHUB_SHA" \
+            index.html LICENSE README.md README_Simplified_Chinese.md README_Classical_Chinese.md Drawing-board.png
+          unzip -tq Minimalist-Drawing-Board-v0.2.zip
+          unzip -p Minimalist-Drawing-Board-v0.2.zip Minimalist-Drawing-Board-v0.2/index.html | cmp - index.html
+          sha256sum index.html Minimalist-Drawing-Board-v0.2.zip
+      - name: Publish the verified files from this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.2 index.html Minimalist-Drawing-Board-v0.2.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Minimalist Drawing Board v0.2 · 极简画板" \
+            --notes-file releases/v0.2.md --latest
